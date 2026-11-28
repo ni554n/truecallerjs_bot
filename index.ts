@@ -64,6 +64,7 @@ Deno.serve(
             // During number search
             message = "You are not authorized. \n\nTry /login first.";
             break;
+          case 403:
           case 40003:
             // During OTP request
             message =
