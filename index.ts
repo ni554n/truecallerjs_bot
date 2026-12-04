@@ -101,6 +101,8 @@ Deno.serve(
       if (!message) {
         message =
           "Internal server error!\nIt's been reported and will be fixed if possible.";
+
+				Sentry.setTag("axios_error.response_body_status", error.response?.data?.status);
         reportErrorToSentry(error);
       }
 
