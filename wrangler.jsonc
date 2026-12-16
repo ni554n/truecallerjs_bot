@@ -1,0 +1,29 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "truecallerjs-bot",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-16",
+  // truecallerjs and its dependencies (axios, xml2js) rely on Node.js built-ins.
+  "compatibility_flags": ["nodejs_compat"],
+  // Required by @sentry/cloudflare to attach release info.
+  "version_metadata": { "binding": "CF_VERSION_METADATA" },
+  "kv_namespaces": [
+    {
+      // Stores each Telegram chat's login state. Created automatically on the
+      // first `wrangler deploy`, or set an existing namespace "id" here.
+      "binding": "USERS"
+    }
+  ],
+  "vars": {
+    // Optional: usage events to an umami.is instance. Leave empty to disable.
+    "EVENT_PING_URL": "",
+    "EVENT_PING_PROJECT_ID": ""
+  },
+  // Secrets are set with `wrangler secret put <NAME>` (or a local `.env` file
+  // for `wrangler dev`). See `Secrets` in src/index.ts and .env.example.
+  "observability": {
+    "enabled": true,
+    "logs": { "enabled": true, "head_sampling_rate": 1 },
+    "traces": { "enabled": true, "head_sampling_rate": 0.1 }
+  }
+}

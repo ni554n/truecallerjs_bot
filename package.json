@@ -1,0 +1,21 @@
+{
+  "name": "truecallerjs-bot",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "cf-typegen": "wrangler types",
+    "typecheck": "wrangler types && tsc --noEmit"
+  },
+  "dependencies": {
+    "@sentry/cloudflare": "^10.78.1",
+    "truecallerjs": "^2.2.0"
+  },
+  "devDependencies": {
+    "@grammyjs/types": "^3.28.0",
+    "typescript": "^5.9.3",
+    "wrangler": "^4.174.0"
+  }
+}
